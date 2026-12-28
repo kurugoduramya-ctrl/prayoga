@@ -4,6 +4,9 @@ import { loadFaqs } from './supabase.js'
 import Greeting from './Greeting.jsx'
 import './App.css'
 
+// Quick links under the top bar. Each one searches the FAQs for its word.
+const topics = ['Order', 'Delivery', 'Return', 'Refund', 'Payment', 'Coupon']
+
 // Picks a canned reply by looking for keywords in the message (no AI involved).
 function getReply(message) {
   const words = message.toLowerCase().match(/[a-z]+/g) || []
@@ -15,6 +18,8 @@ function App() {
   const [faqs, setFaqs] = useState(builtInFaqs)
   const [messages, setMessages] = useState(starterMessages)
   const [draft, setDraft] = useState('')
+  const [search, setSearch] = useState('')
+  const faqRef = useRef(null)
   const chatRef = useRef(null)
   const chatWindowRef = useRef(null)
 
@@ -33,6 +38,14 @@ function App() {
     const box = chatWindowRef.current
     box.scrollTop = box.scrollHeight
   }, [messages])
+
+  const term = search.trim().toLowerCase()
+  const shownFaqs = faqs.filter((f) => `${f.question} ${f.answer}`.toLowerCase().includes(term))
+
+  function showTopic(topic) {
+    setSearch(topic)
+    faqRef.current.scrollIntoView()
+  }
 
   function askInChat(faq) {
     sendMessage(faq.question, faq.answer)
@@ -62,24 +75,67 @@ function App() {
         <div className="demo-label" role="note">
           DEMO DATA · All names, orders and answers on this page are fictional
         </div>
-        <nav className="topbar" aria-label="Main">
+        <div className="topbar">
           <span className="logo">Sahaay</span>
+          <form
+            className="search"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault()
+              faqRef.current.scrollIntoView()
+            }}
+          >
+            <label htmlFor="search" className="visually-hidden">
+              Search common questions
+            </label>
+            <input
+              id="search"
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search common questions"
+              autoComplete="off"
+            />
+            <button type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
+                <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          </form>
           <Greeting />
-        </nav>
+        </div>
       </div>
+
+      <nav className="topics" aria-label="Topics">
+        <button type="button" onClick={() => showTopic('')}>
+          All
+        </button>
+        {topics.map((topic) => (
+          <button type="button" key={topic} onClick={() => showTopic(topic)}>
+            {topic === 'Delivery' ? topic : `${topic}s`}
+          </button>
+        ))}
+        <button type="button" onClick={() => chatRef.current.scrollIntoView()}>
+          Chat
+        </button>
+      </nav>
 
       <header className="hero">
         <div className="hero-inner">
-          <h1>Friendly support, whenever you need a hand.</h1>
-          <p>Browse the common questions, or ask Sahaay Bot about orders, returns and refunds.</p>
+          <h1>Hello. What can we help you with?</h1>
+          <p>Search the common questions, or ask Sahaay Bot about orders, returns and refunds.</p>
         </div>
       </header>
 
       <main className="content">
-        <section className="faq" aria-labelledby="faq-title">
+        <section className="faq" ref={faqRef} aria-labelledby="faq-title">
           <h2 id="faq-title">Common questions</h2>
+          <p className="result-count" role="status">
+            {term && `${shownFaqs.length} of ${faqs.length} questions match "${search.trim()}"`}
+          </p>
           <div className="faq-grid">
-            {faqs.map((faq) => (
+            {shownFaqs.map((faq) => (
               <article className="faq-card" key={faq.question}>
                 <h3>{faq.question}</h3>
                 <p>{faq.answer}</p>
@@ -117,6 +173,9 @@ function App() {
         </section>
       </main>
 
+      <button type="button" className="back-to-top" onClick={() => window.scrollTo({ top: 0 })}>
+        Back to top
+      </button>
       <footer className="footer">Sahaay is a classroom demo. It does not use real AI or real data.</footer>
     </div>
   )

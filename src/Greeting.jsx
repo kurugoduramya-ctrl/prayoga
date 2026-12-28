@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 
-const colors = ['#f5b83d', '#e4572e', '#12806f', '#7fd1c0', '#ffffff']
+const colors = ['#ffd814', '#ff9900', '#e4572e', '#2fa4b5', '#ffffff']
 
 // Fires confetti from both sides. Skipped for visitors who turn animations off.
 function celebrate() {
@@ -43,7 +43,7 @@ function Greeting() {
           celebrate()
         }}
       >
-        RAMYA
+        <span>Hello,</span> RAMYA
       </button>
       {open && (
         <div className="greeting-backdrop" onClick={close}>

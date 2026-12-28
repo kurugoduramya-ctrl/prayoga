@@ -4,7 +4,7 @@
   flex-direction: column;
 }
 
-/* Top: demo label + bar with the name button */
+/* Top: demo label + navy bar with search and the name button */
 .top {
   position: sticky;
   top: 0;
@@ -16,172 +16,224 @@
   color: #6b4300;
   text-align: center;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.3rem 1rem;
 }
 
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
-  background: var(--ink);
+  gap: 0.6rem 1.25rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--navy);
+  color: #fff;
 }
 
 .logo {
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
+.search {
+  flex: 1;
+  display: flex;
+  height: 2.6rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 5px 0 0 5px;
+  padding: 0 0.8rem;
+  background: #fff;
+  color: var(--text);
+}
+
+.search button {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  border-radius: 0 5px 5px 0;
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.search button:hover {
+  background: var(--orange-dark);
+}
+
 .name-button {
-  background: var(--accent);
-  color: var(--ink);
-  padding: 0.5rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 0.3rem 0.6rem;
+  text-align: left;
   font-weight: 700;
+  line-height: 1.2;
+}
+
+.name-button span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
 }
 
 .name-button:hover {
-  background: var(--accent-dark);
+  border-color: #fff;
 }
 
-/* Header */
-.hero {
-  background: var(--ink);
+.topics {
+  display: flex;
+  overflow-x: auto;
+  padding: 0.2rem 0.6rem;
+  background: var(--navy-light);
   color: #fff;
 }
 
+.topics button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.topics button:hover {
+  border-color: #fff;
+}
+
+/* Banner that fades into the page, with the cards overlapping it */
+.hero {
+  background: linear-gradient(#8fd3dc, var(--bg));
+}
+
 .hero-inner {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 3.25rem;
+  padding: 2.25rem 1.25rem 4rem;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  max-width: 17ch;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
 }
 
 .hero p {
-  margin: 1rem 0 0;
-  color: #b9d3cb;
-  max-width: 55ch;
+  margin: 0.5rem 0 0;
 }
 
 /* Main area */
 .content {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2.25rem clamp(1rem, 4vw, 2.5rem);
+  max-width: 1400px;
+  margin: -2.5rem auto 0;
+  padding: 0 1.25rem 2rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.25rem;
+  gap: 1.25rem;
 }
 
 .content h2 {
-  font-size: 1.35rem;
-  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.faq,
+.chat {
+  background: var(--card);
+  padding: 1.25rem;
+  scroll-margin-top: 9.5rem;
+}
+
+.result-count {
+  margin: 0.25rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
   gap: 0.9rem;
 }
 
 .faq-card {
-  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.25rem;
+  border-radius: 8px;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s;
-}
-
-.faq-card:hover {
-  border-color: var(--brand);
 }
 
 .faq-card h3 {
-  font-size: 1.02rem;
+  font-size: 1rem;
+  color: var(--link);
 }
 
 .faq-card p {
-  color: var(--muted);
-  font-size: 0.93rem;
-  margin: 0.5rem 0 1.1rem;
+  font-size: 0.9rem;
+  margin: 0.45rem 0 1rem;
   flex: 1;
+}
+
+.faq-card button,
+.chat-input button,
+.greeting button {
+  background: var(--yellow);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.88rem;
+}
+
+.faq-card button:hover,
+.chat-input button:hover,
+.greeting button:hover {
+  background: var(--yellow-dark);
 }
 
 .faq-card button {
   align-self: flex-start;
-  background: var(--brand-soft);
-  color: var(--brand-dark);
-  font-size: 0.88rem;
-  padding: 0.45rem 0.9rem;
-}
-
-.faq-card button:hover {
-  background: var(--brand);
-  color: #fff;
 }
 
 /* Chat */
-.chat {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 1.25rem;
-  scroll-margin: 7rem 0 1rem;
-}
-
 .chat-window {
   height: 340px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  padding: 0.9rem;
-  background: var(--bg);
-  border-radius: 14px;
-  margin-bottom: 0.9rem;
+  padding: 0.8rem;
+  background: #f7f8f8;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0.9rem 0;
 }
 
 .bubble {
   max-width: 85%;
-  padding: 0.6rem 0.9rem;
-  border-radius: 16px;
-  font-size: 0.94rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 
 .bubble .sender {
   display: block;
   font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0.8;
+  font-weight: 700;
 }
 
 .bubble.bot {
   align-self: flex-start;
   background: var(--card);
   border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
 }
 
 .bubble.user {
   align-self: flex-end;
-  background: var(--brand);
+  background: var(--navy-light);
   color: #fff;
-  border-bottom-right-radius: 4px;
 }
 
 .chat-input {
@@ -192,37 +244,43 @@
 .chat-input input {
   flex: 1;
   min-width: 0;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #b9c7c1;
-  border-radius: 10px;
-}
-
-.chat-input button,
-.greeting button {
-  background: var(--brand);
-  color: #fff;
-  padding: 0.65rem 1.25rem;
-}
-
-.chat-input button:hover,
-.greeting button:hover {
-  background: var(--brand-dark);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #888c8c;
+  border-radius: 4px;
 }
 
 /* Wide screens: chat stays beside the FAQs while they scroll */
 @media (min-width: 960px) {
   .content {
-    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-columns: minmax(0, 1fr) 360px;
     align-items: start;
+  }
+
+  .faq,
+  .chat {
+    scroll-margin-top: 6.5rem;
   }
 
   .chat {
     position: sticky;
-    top: 7rem;
+    top: 6.5rem;
   }
 
   .chat-window {
-    height: clamp(200px, calc(100vh - 20rem), 460px);
+    height: clamp(200px, calc(100vh - 19rem), 460px);
+  }
+}
+
+/* Phones: search moves to its own row */
+@media (max-width: 640px) {
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .search {
+    order: 1;
+    flex-basis: 100%;
   }
 }
 
@@ -234,32 +292,44 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgb(12 43 37 / 0.65);
+  background: rgb(19 25 33 / 0.7);
 }
 
 .greeting {
+  color: var(--text);
   background: var(--card);
-  border-radius: 24px;
-  padding: 2.75rem 2rem 2rem;
+  border-radius: 8px;
+  padding: 2.5rem 2rem 2rem;
   width: min(100%, 460px);
   text-align: center;
 }
 
 .greeting p {
-  margin: 0 0 1.75rem;
-  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.footer {
+.back-to-top {
   margin-top: auto;
+  padding: 0.95rem;
+  background: var(--slate);
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+.back-to-top:hover {
+  background: #485769;
+}
+
+.footer {
   text-align: center;
-  color: var(--muted);
+  background: var(--navy-light);
+  color: #dddddd;
   font-size: 0.85rem;
-  padding: 1.5rem 1rem;
+  padding: 1.75rem 1rem;
 }
 
 .visually-hidden {

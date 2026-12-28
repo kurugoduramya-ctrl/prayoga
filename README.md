@@ -5,6 +5,7 @@ A small React + Vite website for a classroom. All of its data is fictional, and 
 ## What's on the page
 - A "DEMO DATA" label that stays at the top
 - A "RAMYA" button at the top right that shows a holiday greeting with confetti
+- A search box and topic links that filter the FAQ cards
 - FAQ cards from Supabase (their "Ask in chat" button sends the question to the chat)
 - A chat window with a message box. Replies come from simple keyword rules in `src/data.js`.
 

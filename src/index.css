@@ -1,18 +1,20 @@
 :root {
-  --text: #13241f;
-  --muted: #566660;
-  --bg: #f4f7f5;
+  --text: #0f1111;
+  --muted: #565959;
+  --bg: #e3e6e6;
   --card: #ffffff;
-  --border: #dfe7e3;
-  --ink: #0c2b25;
-  --brand: #0f6e60;
-  --brand-dark: #0a574c;
-  --brand-soft: #e3f2ee;
-  --accent: #f5b83d;
-  --accent-dark: #e7a620;
+  --border: #d5d9d9;
+  --navy: #131921;
+  --navy-light: #232f3e;
+  --slate: #37475a;
+  --link: #007185;
+  --yellow: #ffd814;
+  --yellow-dark: #f7ca00;
+  --orange: #febd69;
+  --orange-dark: #f3a847;
 
-  font-family: 'Plus Jakarta Sans Variable', system-ui, 'Segoe UI', sans-serif;
-  line-height: 1.55;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.45;
   color: var(--text);
   background: var(--bg);
 }
@@ -30,24 +32,27 @@ h2,
 h3 {
   margin: 0;
   line-height: 1.25;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
 button,
 input {
   font: inherit;
+  color: inherit;
 }
 
 button {
   border: none;
-  border-radius: 10px;
-  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--link);
   outline-offset: 2px;
+}
+
+.topbar :focus-visible,
+.topics :focus-visible,
+.back-to-top:focus-visible {
+  outline-color: var(--orange);
+  outline-offset: 0;
 }
