@@ -4,7 +4,8 @@ A small React + Vite website for a classroom. All of its data is fictional, and 
 
 ## What's on the page
 - A "DEMO DATA" label that stays at the top
-- Three FAQ cards (their "Ask in chat" button sends the question to the chat)
+- A "RAMYA" button at the top right that shows a holiday greeting with confetti
+- FAQ cards from Supabase (their "Ask in chat" button sends the question to the chat)
 - A chat window with a message box. Replies come from simple keyword rules in `src/data.js`.
 
 ## Run it
@@ -23,10 +24,11 @@ Open http://localhost:5173 in your browser. Press Ctrl+C in the terminal to stop
 
 `.env.local` isn't shared through Git. On a new computer, create it with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Never put a database password or secret key there.
 
-If Supabase can't be reached, the page shows the built-in FAQs from `src/data.js`.
+If Supabase can't be reached, the page shows the three built-in FAQs from `src/data.js`.
 
 ## Where to change things
 - Supabase Table Editor, `faqs` table: the FAQ cards
 - `src/data.js`: built-in FAQ text, starting chat messages and keyword replies
+- `src/Greeting.jsx`: the RAMYA button, greeting text and confetti
 - `src/App.jsx`: page layout and chat behaviour
 - `src/App.css` and `src/index.css`: colours and styling

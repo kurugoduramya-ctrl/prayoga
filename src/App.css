@@ -4,121 +4,184 @@
   flex-direction: column;
 }
 
-.demo-label {
+/* Top: demo label + bar with the name button */
+.top {
   position: sticky;
   top: 0;
-  z-index: 1;
-  background: var(--warn-bg);
-  color: var(--warn-text);
-  text-align: center;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.4rem 1rem;
-  border-bottom: 1px solid #f0d58a;
+  z-index: 10;
 }
 
-.hero {
+.demo-label {
+  background: #fff4d6;
+  color: #6b4300;
   text-align: center;
-  padding: 3rem 1rem 2rem;
-  background: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 1rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--ink);
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.name-button {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.name-button:hover {
+  background: var(--accent-dark);
+}
+
+/* Header */
+.hero {
+  background: var(--ink);
   color: #fff;
 }
 
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 3.25rem;
+}
+
 .hero h1 {
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  max-width: 17ch;
 }
 
 .hero p {
-  margin: 0;
-  opacity: 0.9;
+  margin: 1rem 0 0;
+  color: #b9d3cb;
+  max-width: 55ch;
 }
 
+/* Main area */
 .content {
   width: 100%;
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2.25rem clamp(1rem, 4vw, 2.5rem);
   display: grid;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+
+.content h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
 }
 
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0.9rem;
 }
 
 .faq-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.15s;
+}
+
+.faq-card:hover {
+  border-color: var(--brand);
 }
 
 .faq-card h3 {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 
 .faq-card p {
   color: var(--muted);
-  margin: 0 0 1rem;
+  font-size: 0.93rem;
+  margin: 0.5rem 0 1.1rem;
   flex: 1;
 }
 
 .faq-card button {
   align-self: flex-start;
   background: var(--brand-soft);
-  color: var(--brand);
-  border: none;
-  border-radius: 8px;
-  padding: 0.4rem 0.8rem;
-  cursor: pointer;
+  color: var(--brand-dark);
+  font-size: 0.88rem;
+  padding: 0.45rem 0.9rem;
 }
 
+.faq-card button:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Chat */
 .chat {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 20px;
   padding: 1.25rem;
+  scroll-margin: 7rem 0 1rem;
 }
 
 .chat-window {
-  height: 320px;
+  height: 340px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.75rem;
+  gap: 0.7rem;
+  padding: 0.9rem;
   background: var(--bg);
-  border-radius: 8px;
-  margin-bottom: 0.75rem;
+  border-radius: 14px;
+  margin-bottom: 0.9rem;
 }
 
 .bubble {
-  max-width: 80%;
-  padding: 0.6rem 0.85rem;
-  border-radius: 12px;
+  max-width: 85%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 16px;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
 }
 
 .bubble .sender {
   display: block;
   font-size: 0.75rem;
   font-weight: 600;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .bubble.bot {
   align-self: flex-start;
   background: var(--card);
   border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
 }
 
 .bubble.user {
   align-self: flex-end;
   background: var(--brand);
   color: #fff;
+  border-bottom-right-radius: 4px;
 }
 
 .chat-input {
@@ -128,18 +191,67 @@
 
 .chat-input input {
   flex: 1;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #b9c7c1;
+  border-radius: 10px;
 }
 
-.chat-input button {
+.chat-input button,
+.greeting button {
   background: var(--brand);
   color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.6rem 1.2rem;
-  cursor: pointer;
+  padding: 0.65rem 1.25rem;
+}
+
+.chat-input button:hover,
+.greeting button:hover {
+  background: var(--brand-dark);
+}
+
+/* Wide screens: chat stays beside the FAQs while they scroll */
+@media (min-width: 960px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+
+  .chat {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .chat-window {
+    height: clamp(200px, calc(100vh - 20rem), 460px);
+  }
+}
+
+/* Holiday greeting (confetti is drawn above it, at z-index 100) */
+.greeting-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(12 43 37 / 0.65);
+}
+
+.greeting {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2.75rem 2rem 2rem;
+  width: min(100%, 460px);
+  text-align: center;
+}
+
+.greeting p {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .footer {

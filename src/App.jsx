@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { faqs as builtInFaqs, starterMessages, replyRules, fallbackReply } from './data.js'
 import { loadFaqs } from './supabase.js'
+import Greeting from './Greeting.jsx'
 import './App.css'
 
 // Picks a canned reply by looking for keywords in the message (no AI involved).
@@ -14,6 +15,8 @@ function App() {
   const [faqs, setFaqs] = useState(builtInFaqs)
   const [messages, setMessages] = useState(starterMessages)
   const [draft, setDraft] = useState('')
+  const chatRef = useRef(null)
+  const chatWindowRef = useRef(null)
 
   // Show the FAQs from Supabase. If that fails, the built-in ones stay on the page.
   useEffect(() => {
@@ -24,6 +27,18 @@ function App() {
       })
       .catch((error) => console.warn('Sahaay: using built-in FAQs.', error.message))
   }, [])
+
+  // Keep the newest chat message in view.
+  useEffect(() => {
+    const box = chatWindowRef.current
+    box.scrollTop = box.scrollHeight
+  }, [messages])
+
+  function askInChat(faq) {
+    sendMessage(faq.question, faq.answer)
+    // On small screens the chat sits below the FAQs, so bring it into view.
+    chatRef.current.scrollIntoView({ block: 'nearest' })
+  }
 
   function sendMessage(text, reply) {
     const clean = text.trim()
@@ -43,13 +58,21 @@ function App() {
 
   return (
     <div className="page">
-      <div className="demo-label" role="note">
-        DEMO DATA · All names, orders and answers on this page are fictional
+      <div className="top">
+        <div className="demo-label" role="note">
+          DEMO DATA · All names, orders and answers on this page are fictional
+        </div>
+        <nav className="topbar" aria-label="Main">
+          <span className="logo">Sahaay</span>
+          <Greeting />
+        </nav>
       </div>
 
       <header className="hero">
-        <h1>Sahaay</h1>
-        <p>Friendly customer support, whenever you need a hand.</p>
+        <div className="hero-inner">
+          <h1>Friendly support, whenever you need a hand.</h1>
+          <p>Browse the common questions, or ask Sahaay Bot about orders, returns and refunds.</p>
+        </div>
       </header>
 
       <main className="content">
@@ -60,7 +83,7 @@ function App() {
               <article className="faq-card" key={faq.question}>
                 <h3>{faq.question}</h3>
                 <p>{faq.answer}</p>
-                <button type="button" onClick={() => sendMessage(faq.question, faq.answer)}>
+                <button type="button" onClick={() => askInChat(faq)}>
                   Ask in chat
                 </button>
               </article>
@@ -68,9 +91,9 @@ function App() {
           </div>
         </section>
 
-        <section className="chat" aria-labelledby="chat-title">
+        <section className="chat" ref={chatRef} aria-labelledby="chat-title">
           <h2 id="chat-title">Chat with Sahaay Bot</h2>
-          <div className="chat-window" aria-live="polite">
+          <div className="chat-window" ref={chatWindowRef} aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={`bubble ${m.from}`}>
                 <span className="sender">{m.from === 'bot' ? 'Sahaay Bot' : 'You'}</span>
