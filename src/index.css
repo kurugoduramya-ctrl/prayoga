@@ -1,0 +1,36 @@
+:root {
+  --text: #1f2a37;
+  --muted: #5b6675;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --border: #dde3ea;
+  --brand: #0f766e;
+  --brand-soft: #e6f4f2;
+  --warn-bg: #fff4d6;
+  --warn-text: #7a4b00;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+button,
+input {
+  font: inherit;
+}
