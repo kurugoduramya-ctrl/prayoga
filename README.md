@@ -1,12 +1,12 @@
 # Sahaay: customer-support demo
 
-A small React + Vite website for a classroom. All of its data is fictional, and it uses no real AI or logins. The FAQ cards come from a Supabase database.
+A small React + Vite website for a classroom. All of its data is fictional, and it uses no real AI or logins. The FAQs come from a Supabase database.
 
 ## What's on the page
 - A "DEMO DATA" label that stays at the top
 - A "RAMYA" button at the top right that shows a holiday greeting with confetti
-- A search box and topic links that filter the FAQ cards
-- FAQ cards from Supabase (their "Ask in chat" button sends the question to the chat)
+- A search box and topic buttons that filter the FAQs
+- A list of FAQs from Supabase (their "Ask in chat" button sends the question to the chat)
 - A chat window with a message box. Replies come from simple keyword rules in `src/data.js`.
 
 ## Run it
@@ -28,7 +28,7 @@ Open http://localhost:5173 in your browser. Press Ctrl+C in the terminal to stop
 If Supabase can't be reached, the page shows the three built-in FAQs from `src/data.js`.
 
 ## Where to change things
-- Supabase Table Editor, `faqs` table: the FAQ cards
+- Supabase Table Editor, `faqs` table: the FAQs
 - `src/data.js`: built-in FAQ text, starting chat messages and keyword replies
 - `src/Greeting.jsx`: the RAMYA button, greeting text and confetti
 - `src/App.jsx`: page layout and chat behaviour

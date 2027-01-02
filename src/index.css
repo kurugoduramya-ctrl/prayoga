@@ -1,20 +1,19 @@
-:root {
-  --text: #0f1111;
-  --muted: #565959;
-  --bg: #e3e6e6;
-  --card: #ffffff;
-  --border: #d5d9d9;
-  --navy: #131921;
-  --navy-light: #232f3e;
-  --slate: #37475a;
-  --link: #007185;
-  --yellow: #ffd814;
-  --yellow-dark: #f7ca00;
-  --orange: #febd69;
-  --orange-dark: #f3a847;
+@import '@fontsource-variable/instrument-sans';
 
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.45;
+:root {
+  --text: #10201b;
+  --muted: #56665f;
+  --bg: #ffffff;
+  --soft: #f1f5f3;
+  --border: #dfe7e3;
+  --deep: #0c2b22;
+  --accent: #0a7050;
+  --accent-dark: #07573e;
+  --mint: #8ff0c4;
+
+  color-scheme: light;
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+  line-height: 1.55;
   color: var(--text);
   background: var(--bg);
 }
@@ -31,7 +30,13 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
 }
 
 button,
@@ -42,17 +47,22 @@ input {
 
 button {
   border: none;
+  background: none;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 :focus-visible {
-  outline: 3px solid var(--link);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.topbar :focus-visible,
-.topics :focus-visible,
-.back-to-top:focus-visible {
-  outline-color: var(--orange);
-  outline-offset: 0;
+.hero :focus-visible {
+  outline-color: var(--mint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 
-const colors = ['#ffd814', '#ff9900', '#e4572e', '#2fa4b5', '#ffffff']
+const colors = ['#8ff0c4', '#0a7050', '#ffd24a', '#ff7a59', '#ffffff']
 
 // Fires confetti from both sides. Skipped for visitors who turn animations off.
 function celebrate() {
